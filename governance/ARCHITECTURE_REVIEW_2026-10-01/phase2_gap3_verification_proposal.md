@@ -716,13 +716,13 @@ login (`:109`).
 3. In Cloud Shell, store it without writing it to a file or your shell history:
    ```
    read -s -p "App password: " PW; echo
-   printf '%s' "$PW" | gcloud secrets create notification-email-password \
+   printf '%s' "$PW" | gcloud secrets create <mail-secret> \
      --project regal-scholar-453620-r7 --replication-policy=automatic --data-file=-
    unset PW
    ```
 4. Let the service read **that one secret**:
    ```
-   gcloud secrets add-iam-policy-binding notification-email-password --project regal-scholar-453620-r7 \
+   gcloud secrets add-iam-policy-binding <mail-secret> --project regal-scholar-453620-r7 \
      --member=serviceAccount:$(gcloud run services describe copernicus-podcast-api --region us-central1 \
        --project regal-scholar-453620-r7 --format='value(spec.template.spec.serviceAccountName)') \
      --role=roles/secretmanager.secretAccessor
@@ -731,7 +731,7 @@ login (`:109`).
    revision with no traffic and a tag, diff, smoke test, move traffic after approval, remove the tag):
    ```
    gcloud run services update copernicus-podcast-api --region us-central1 --project regal-scholar-453620-r7 \
-     --update-secrets=NOTIFICATION_EMAIL_PASSWORD=notification-email-password:latest \
+     --update-secrets=NOTIFICATION_EMAIL_PASSWORD=<mail-secret>:latest \
      --update-env-vars=NOTIFICATION_EMAIL=<the sender address> --no-traffic --tag=email
    ```
 6. **Test** with one test message sent by a small script (I run it after your go-ahead), so nothing depends on

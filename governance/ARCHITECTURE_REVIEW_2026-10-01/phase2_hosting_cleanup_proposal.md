@@ -55,7 +55,7 @@ or key material was read.
 | C1 minimum instances 1 to 0 | declined 2026-10-05; the service was not changed for it |
 
 **Reversal paths for what was executed.** The commands in section 5 stand. The backups are in
-`gs://regal-scholar-453620-r7-internal/phase2-2026-10/` (`$I`), a private bucket: service and function
+`gs://<internal-bucket>/phase2-2026-10/` (`$I`), a private bucket: service and function
 configs, function source zips, the three database exports, the image and revision lists, and the
 1.8 deletion list. A deleted service comes back with `gcloud run services replace` from its saved YAML
 while its image is in Artifact Registry, which is why Batch 4.3 (images) is the point after which
@@ -137,7 +137,7 @@ traces to a closed item. Result: **no failure traces to any of the seven.**
 | copernicus-podcast-generator | 23:22:04 | 0 | none | none |
 | research-metadata-api | 23:22:13 | 0 | none | none |
 | copernicus-podcast-form (function) | 23:22:23 | 0 | none | none found (its own source is `cloud-function/main.py`) |
-| copernicus-filestore (bucket, empty) | 23:22:32 | 16 API calls, all admin or listing: 8 ListObjects, 5 GetIamPolicy, 2 GetBucketMetadata, 1 SetIamPolicy; **0 object reads or writes** | n/a | none |
+| <old-filestore-bucket> (bucket, empty) | 23:22:32 | 16 API calls, all admin or listing: 8 ListObjects, 5 GetIamPolicy, 2 GetBucketMetadata, 1 SetIamPolicy; **0 object reads or writes** | n/a | none |
 | generate-podcast (function) | 23:24:29 | 7, all `GET` returning 405 between 22:58:13 and 22:58:59, **26 minutes before closure**, scripted-looking | none | `glmp/podcast_form.html:189`, `glmp/test_podcast_system.py:21`, `glmp/basic_test.py:27`, `glmp/simple_analysis.py:40`, `glmp/DEPLOYMENT_GUIDE.md:72,79,94` |
 
 Also closed under entry 005 (23:00:15): `copernicus-api`, 0 requests, no caller.
@@ -242,14 +242,14 @@ deletion protection set in 1.5 stays until Batch 5.
 | Bucket | Public? | API calls (30 d) | Size / objects | ~$/mo | Rec | Reason | Batch / who |
 |---|---|---|---|---|---|---|---|
 | regal-scholar-453620-r7-podcast-storage | **yes (intended)** | 78,822 | 1.95 GB; 4,080 objects counting old versions (2,762 live) | ~0.05 plus egress | **KEEP** | the reader-facing surface; versioning is on | none |
-| regal-scholar-453620-r7-internal | no | 647 | 42 MB; 117 | ~0 | **KEEP** | the private archive | none |
+| <internal-bucket> | no | 647 | 42 MB; 117 | ~0 | **KEEP** | the private archive | none |
 | …-podcast-storage-backup-20250707 | no | 1 | 595 MB; 129 | ~0.02 | **KEEP** | **the only home of 93 files**: they are absent from the main bucket, counting its old versions too; the other 36 are identical in main | none |
 | …-podcast-storage-backup-20250708 | no | 1 | 14 MB; 1 | ~0 | **RETIRE** | redundant: its one file is identical to the copy in the 20250707 bucket | 4 / CC |
 | …-podcast-storage-backup-20250708-0713 | no | 1 | 536 MB; 106 | ~0.01 | **RETIRE** | redundant: 28 files are identical in main, the other 78 identical in the 20250707 bucket (checksums compared, no name has two different contents) | 4 / CC |
 | regal-scholar-453620-r7_cloudbuild | no | 45 | 24.7 GB; 247 | ~0.6 | **RETIRE** old objects | Cloud Build source archives; 207 of 247 (22.5 GB) were created before July 2026 | 4 / CC |
-| run-sources-regal-scholar-453620-r7-us-central1 | no | 1 | 24.2 GB; 180 | ~0.5 | **RETIRE** old objects | source-deploy archives; all 180 were created before July 2026 | 4 / CC |
+| run-sources-<regional-bucket> | no | 1 | 24.2 GB; 180 | ~0.5 | **RETIRE** old objects | source-deploy archives; all 180 were created before July 2026 | 4 / CC |
 | gcf-v2-sources-204731194849-us-central1 | no | 16 | 70 KB; 10 | ~0 | **KEEP** | the only copy of each function's source zip; needed to redeploy a retired function | none |
-| copernicus-filestore | no (closed 09-28) | 12 | empty | 0 | **KEEP** | empty; deleting it would free the name for anyone to claim | none |
+| <old-filestore-bucket> | no (closed 09-28) | 12 | empty | 0 | **KEEP** | empty; deleting it would free the name for anyone to claim | none |
 | copernicus-assets | no | 10 | empty | 0 | **KEEP** | empty; same reason | none |
 | copernicus-media-audio | no | 2 | empty | 0 | **KEEP** | empty; same reason | none |
 | copernicus-media-video | no | 2 | empty | 0 | **KEEP** | empty; same reason | none |
@@ -339,7 +339,7 @@ discipline prefixes to their Firestore collections was not traced this pass.
 `videos-database-table.html`, `podcast-database.html`, `test-database.html`, `GLMP_STATUS.html`,
 `knowledge-engine-status.html`, `knowledge-engine-status.json`, and the RSS feed under `feeds/`.
 
-**Internal bucket**, `regal-scholar-453620-r7-internal`, **KEEP only**: the private archive and
+**Internal bucket**, `<internal-bucket>`, **KEEP only**: the private archive and
 the destination for every backup in section 5. No command here changes its permissions, lifecycle
 or contents beyond adding copies.
 
@@ -348,7 +348,7 @@ or contents beyond adding copies.
 ## 5. Action sheets
 
 Conventions. `P=regal-scholar-453620-r7`, region `us-central1`,
-`I=gs://regal-scholar-453620-r7-internal/phase2-2026-10`. Every backup goes to `$I`, a private bucket.
+`I=gs://<internal-bucket>/phase2-2026-10`. Every backup goes to `$I`, a private bucket.
 Config exports (`--format=export`) can contain plaintext environment values: copy them to `$I` and
 never print them (rule 3). Execution status is in the section near the top: Batches 1 to 4.1 were run (2026-10-05 to 2026-10-13); 4.2 onward were not.
 
@@ -362,8 +362,8 @@ never print them (rule 3). Execution status is in the section near the top: Batc
 | 1.4 | **scienceviddb-db**: `gcloud sql instances patch scienceviddb-db --project $P --backup-start-time=04:00 --deletion-protection` | none (adds protection) | `gcloud sql instances patch scienceviddb-db --project $P --no-backup --no-deletion-protection` | CC |
 | 1.5 | **glmp-db**: `gcloud sql instances patch glmp-db --project $P --deletion-protection` | none | `gcloud sql instances patch glmp-db --project $P --no-deletion-protection` | CC |
 | 1.6 | **research-metadata-db**: remove its one authorized network entry: `gcloud sql instances patch research-metadata-db --project $P --clear-authorized-networks` | the entry's value is recorded in the private note in the internal bucket | `gcloud sql instances patch research-metadata-db --project $P --authorized-networks=<value from that note>` | CC |
-| 1.7 | **Export the two databases to retire, through a scratch bucket so the internal bucket's permissions never change.** `T=gs://regal-scholar-453620-r7-sql-export-tmp`; `gcloud storage buckets create $T --project $P --location=us-central1 --uniform-bucket-level-access --public-access-prevention`; for each `INST`/`DB` (`copernicus-db`/`copernicus`, `research-metadata-db`/`research_metadata`): `SA=$(gcloud sql instances describe INST --project $P --format='value(serviceAccountEmailAddress)')`; `gcloud storage buckets add-iam-policy-binding $T --member=serviceAccount:$SA --role=roles/storage.objectAdmin`; `gcloud sql export sql INST $T/INST-DB.sql.gz --database=DB --project $P`; `gcloud storage cp $T/INST-DB.sql.gz $I/` (an add-only copy); compare the two checksums; then `gcloud storage rm -r $T`. **Creating and deleting a scratch bucket and one temporary grant on it needs Gary's explicit OK.** | the export is the backup | delete the export objects from `$I`; the scratch bucket and its grant are gone with `rm -r` | CC |
-| 1.7b | **Export `glmp-db`/`glmp` the same way as 1.7** (added 2026-10-05 at Gary's request; it needs Gary's go-ahead because 1.7 was approved for two databases). Create the scratch bucket `T=gs://regal-scholar-453620-r7-sql-export-tmp` as in 1.7; `SA=$(gcloud sql instances describe glmp-db --project $P --format='value(serviceAccountEmailAddress)')`; grant it `roles/storage.objectAdmin` on `$T`; `gcloud sql export sql glmp-db $T/glmp-db-glmp.sql.gz --database=glmp --project $P`; add-only copy to `$I/`; compare checksums; `gcloud storage rm -r $T`. Then count tables and `COPY` blocks in memory (no content printed) and, if any rows exist, compare them with Firestore `glmp_processes` and `glmp_circuits` before Batch 2 | the export is the backup | delete the export object from `$I`; the scratch bucket and its grant are gone with `rm -r` | CC |
+| 1.7 | **Export the two databases to retire, through a scratch bucket so the internal bucket's permissions never change.** `T=gs://<sql-export-bucket>`; `gcloud storage buckets create $T --project $P --location=us-central1 --uniform-bucket-level-access --public-access-prevention`; for each `INST`/`DB` (`copernicus-db`/`copernicus`, `research-metadata-db`/`research_metadata`): `SA=$(gcloud sql instances describe INST --project $P --format='value(serviceAccountEmailAddress)')`; `gcloud storage buckets add-iam-policy-binding $T --member=serviceAccount:$SA --role=roles/storage.objectAdmin`; `gcloud sql export sql INST $T/INST-DB.sql.gz --database=DB --project $P`; `gcloud storage cp $T/INST-DB.sql.gz $I/` (an add-only copy); compare the two checksums; then `gcloud storage rm -r $T`. **Creating and deleting a scratch bucket and one temporary grant on it needs Gary's explicit OK.** | the export is the backup | delete the export objects from `$I`; the scratch bucket and its grant are gone with `rm -r` | CC |
+| 1.7b | **Export `glmp-db`/`glmp` the same way as 1.7** (added 2026-10-05 at Gary's request; it needs Gary's go-ahead because 1.7 was approved for two databases). Create the scratch bucket `T=gs://<sql-export-bucket>` as in 1.7; `SA=$(gcloud sql instances describe glmp-db --project $P --format='value(serviceAccountEmailAddress)')`; grant it `roles/storage.objectAdmin` on `$T`; `gcloud sql export sql glmp-db $T/glmp-db-glmp.sql.gz --database=glmp --project $P`; add-only copy to `$I/`; compare checksums; `gcloud storage rm -r $T`. Then count tables and `COPY` blocks in memory (no content printed) and, if any rows exist, compare them with Firestore `glmp_processes` and `glmp_circuits` before Batch 2 | the export is the backup | delete the export object from `$I`; the scratch bucket and its grant are gone with `rm -r` | CC |
 | 1.8 | Prune old Cloud Run revisions on `copernicus-podcast-api` (266 retained) and `copernicus-frontend` (53 retained): list revisions older than the rollback chain and delete them oldest first, **keeping the newest 10 of each, and every revision named in section 4H.** `gcloud run revisions delete REVISION --region us-central1 --project $P --quiet`. Cloud Run refuses to delete a revision that still serves traffic, and any such refusal is listed, not forced. | digest list from 1.3 | redeploy an image from the saved digest list: `gcloud run deploy copernicus-podcast-api --image gcr.io/$P/copernicus-podcast-api@sha256:DIGEST --no-traffic --region us-central1 --project $P` (this creates a new revision under a new name; follow `cloud-run-backend/DEPLOY.md`) | CC |
 
 ### Batch 2: stop, protect (reversible with one command or toggle)
@@ -378,17 +378,17 @@ never print them (rule 3). Execution status is in the section near the top: Batc
 |---|---|---|---|---|
 | 3.1 | `gcloud run services delete S --region us-central1 --project $P` for the five services in 1.1 **and for `glmp-service`** (image `…/cloud-run-source-deploy/glmp-service@sha256:2f604b7fc71f813e8b4b15ac8abe69eb5f04f338fa33dc0db300af272316b441`, kept until Batch 4) | 1.1 and the image digests (kept until Batch 4) | `gcloud run services replace $S.yaml --region us-central1 --project $P` after fetching `$I/$S.yaml`; the service URL returns. The service stays closed until an IAM binding is added deliberately. | CC |
 | 3.2 | `gcloud functions delete NAME --gen2 --region us-central1 --project $P` for `copernicus-podcast-form` only. **`generate-podcast` and `glmp_process_suggestion` are held out of this batch** until the GLMP lane has archived the `generate-podcast` callers and OKs `glmp_process_suggestion` | 1.2 (all three are saved anyway) | `gcloud functions deploy NAME --gen2 --region us-central1 --project $P --runtime python311 --entry-point ENTRY --trigger-http --no-allow-unauthenticated --source=./unzipped-NAME` (unzip the saved zip; restore environment variables from `NAME.yaml`) | CC |
-| 3.3 | `gcloud iam service-accounts keys delete 8ee8790b0a4cfecbe671db4c7c7f77aac48d26d3 --iam-account=copernicus-service@regal-scholar-453620-r7.iam.gserviceaccount.com` | none possible (no key material is held); the key's ID and creation date are recorded in 4H | **none.** A key cannot be restored after deletion; issue a new one with `gcloud iam service-accounts keys create` and update whatever uses it | CC, not before 2026-10-13, together with 3.1 |
+| 3.3 | `gcloud iam service-accounts keys delete 8ee8790b0a4cfecbe671db4c7c7f77aac48d26d3 --iam-account=<backend-service-account>` | none possible (no key material is held); the key's ID and creation date are recorded in 4H | **none.** A key cannot be restored after deletion; issue a new one with `gcloud iam service-accounts keys create` and update whatever uses it | CC, not before 2026-10-13, together with 3.1 |
 
 ### Batch 4: storage and images (not before 2026-10-11)
 
 | # | Action | Backup first | Reversal | Who |
 |---|---|---|---|---|
 | 4.1 | Delete revision -00262-kfx: `gcloud run revisions delete copernicus-podcast-api-00262-kfx --region us-central1 --project $P` | digest `sha256:6aaad70fb52f05d188d4ef19db94fa72b4f865aa218d9fb5421e9e5568b66016` recorded here and in 1.3 | `gcloud run deploy copernicus-podcast-api --image gcr.io/$P/copernicus-podcast-api@sha256:6aaad70fb52f05d188d4ef19db94fa72b4f865aa218d9fb5421e9e5568b66016 --no-traffic --region us-central1 --project $P` (new revision name) | CC |
-| 4.2 | Delete build archives older than 95 days (at 2026-10-11 that is anything created before about 2026-07-08; 207 of the 247 cloudbuild objects and all 180 run-sources objects today) in `regal-scholar-453620-r7_cloudbuild` and `run-sources-regal-scholar-453620-r7-us-central1`, by lifecycle rule: write `{"rule":[{"action":{"type":"Delete"},"condition":{"age":95}}]}` to `lc.json`, then `gcloud storage buckets update gs://BUCKET --lifecycle-file=lc.json` for each | `gcloud storage ls -l --json -r gs://BUCKET/** > manifest-BUCKET.json`, copied to `$I/` (names, sizes, checksums) | `gcloud storage buckets update gs://BUCKET --clear-lifecycle` stops further deletes; deleted objects can be restored for **7 days** from soft delete (`gcloud storage restore gs://BUCKET/OBJECT#GENERATION`), then they are gone | CC |
+| 4.2 | Delete build archives older than 95 days (at 2026-10-11 that is anything created before about 2026-07-08; 207 of the 247 cloudbuild objects and all 180 run-sources objects today) in `regal-scholar-453620-r7_cloudbuild` and `run-sources-<regional-bucket>`, by lifecycle rule: write `{"rule":[{"action":{"type":"Delete"},"condition":{"age":95}}]}` to `lc.json`, then `gcloud storage buckets update gs://BUCKET --lifecycle-file=lc.json` for each | `gcloud storage ls -l --json -r gs://BUCKET/** > manifest-BUCKET.json`, copied to `$I/` (names, sizes, checksums) | `gcloud storage buckets update gs://BUCKET --clear-lifecycle` stops further deletes; deleted objects can be restored for **7 days** from soft delete (`gcloud storage restore gs://BUCKET/OBJECT#GENERATION`), then they are gone | CC |
 | 4.3 | Delete the 22 unreferenced images, then images freed by Batch 1 and Batch 3: `gcloud artifacts docker images delete us-docker.pkg.dev/$P/gcr.io/IMAGE@sha256:DIGEST --delete-tags` | 1.3 (digests, tags, dates) | rebuild from the git commit with `cloud-run-backend/DEPLOY.md` (podcast-api); for the 2025-04 `copernicus` prototypes there is **no reversal**, which is why they go last | CC |
 
-| 4.4 | Delete the two redundant backup buckets: `gcloud storage rm -r gs://regal-scholar-453620-r7-podcast-storage-backup-20250708 gs://regal-scholar-453620-r7-podcast-storage-backup-20250708-0713` | a name, size and checksum manifest of both buckets, plus the comparison result (every object identical in main or in the 20250707 bucket), copied to `$I/`; re-run the comparison the same day, since main changes | recreate the bucket (`gcloud storage buckets create gs://BUCKET --location=US`) and copy the listed objects back from `gs://regal-scholar-453620-r7-podcast-storage-backup-20250707` or main according to the manifest | CC |
+| 4.4 | Delete the two redundant backup buckets: `gcloud storage rm -r gs://<old-backup-bucket-2> gs://<old-backup-bucket-3>` | a name, size and checksum manifest of both buckets, plus the comparison result (every object identical in main or in the 20250707 bucket), copied to `$I/`; re-run the comparison the same day, since main changes | recreate the bucket (`gcloud storage buckets create gs://BUCKET --location=US`) and copy the listed objects back from `gs://<old-backup-bucket-1>` or main according to the manifest | CC |
 
 ### Batch 5: irreversible (after at least 30 days stopped)
 

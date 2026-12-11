@@ -369,7 +369,7 @@ live fetch of this file fails.
 
 | Hardware | Primary role | What runs there |
 |---|---|---|
-| **Jetson Nano** (`gary@192.168.1.223`) | Edge compute | Scout cron (10:15 AM + 8 PM ET), batch decoder (2 AM ET), FIMO scanning, paper ingest pipeline |
+| **Jetson Nano** (`<user>@<jetson-lan-address>`) | Edge compute | Scout cron (10:15 AM + 8 PM ET), batch decoder (2 AM ET), FIMO scanning, paper ingest pipeline |
 | **Yoga 9i** (RTX 5060, 32GB) | Primary workstation | Cursor, Claude Code, all local repos, `gsutil`, `gcloud`, `gh`, git operations |
 | **Yoga 730** | Mobile / secondary | Daily reading, email, remote access to Claude Chat and Cursor via browser. Travel machine. Not used for cron or pipeline work. |
 
@@ -646,7 +646,7 @@ silently.
   direct-to-GCS publishes of reader-facing objects like a Cloud Run deploy, with
   an emergency exception for security/data-exposure fixes), both adopted by Gary
   the same day. See `governance/BULLETIN.md` entries 014 and 013.
-- **v2.3** (2026-09-30) — Jetson address updated to 192.168.1.223, now reserved on the
+- **v2.3** (2026-09-30) — Jetson address updated to <jetson-lan-address>, now reserved on the
   router so it no longer changes.
 - **v2.2** (2026-09-30) — Added session rules 14 (delete branches after merge or close),
   15 (gated deploys), and 16 (broken generated content is deleted, not repaired, with

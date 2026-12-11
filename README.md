@@ -24,6 +24,9 @@ That repo is now private, so:
   unchanged in [`governance/versions/`](governance/versions/).
 - Bulletin entries and other records that link to `copernicus-web` pull requests, issues
   or files open only for readers with access to that repo.
+- Home-network addresses, private bucket names, service-account addresses and the mail
+  sender and secret names are replaced with placeholders in angle brackets, such as
+  `<internal-bucket>`. The full text stays in `copernicus-web`.
 
 ## Checks
 
@@ -34,3 +37,7 @@ Before committing a governance edit, run the citation check from this repo's roo
     python -m pytest governance/tests -q
 
 Changes come as pull requests that Gary reviews and merges.
+
+## License
+
+MIT, the same as `copernicus-web`. See [LICENSE](LICENSE).

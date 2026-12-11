@@ -119,14 +119,14 @@ Per BULLETIN 005/006 (not re-verified live): 32 Vercel projects across two teams
 | Bucket | Public read (`allUsers`)? | Role |
 |---|---|---|
 | regal-scholar-453620-r7-podcast-storage | **yes** | The suite's reader-facing surface — status pages, database tables, the RSS feed, `admin-dashboard.html`/`admin-subscribers.html` (static pages; the APIs they call are separately gated, see BULLETIN 012) |
-| regal-scholar-453620-r7-internal | no | Private archive — `GLMP_MASTER_TODO.md`, an `archive/` prefix |
+| <internal-bucket> | no | Private archive — `GLMP_MASTER_TODO.md`, an `archive/` prefix |
 | copernicus-media-audio | no | Checked directly — **not** public, despite the name suggesting podcast audio. Live audio appears to be served from the podcast-storage bucket instead; this one looks unused or legacy, not confirmed |
 | copernicus-media-video | no | Same caveat as above |
 | copernicus-assets | not checked | — |
 | copernicus-audio-regal-scholar-453620-r7 | not checked | — |
-| copernicus-filestore | not checked | Named in BULLETIN 006 as closed-off (empty, public access removed) |
+| <old-filestore-bucket> | not checked | Named in BULLETIN 006 as closed-off (empty, public access removed) |
 | copernicus-temp-regal-scholar-453620-r7 | not checked | Likely scratch |
-| regal-scholar-453620-r7-podcast-storage-backup-20250707/-0708/-0708-0713 | not checked | Three dated backup snapshots of the main bucket |
+| <old-backup-bucket-1>/-0708/-0708-0713 | not checked | Three dated backup snapshots of the main bucket |
 | gcf-v2-sources-*, gcf-v2-uploads-*, run-sources-*, *_cloudbuild | not checked | Build/deploy staging buckets (Cloud Functions/Cloud Build), not reader-facing by convention |
 
 The one-bucket discrepancy against BULLETIN 005 (15 vs. 14) isn't chased further — a question about which list was taken when, not a finding.
@@ -212,7 +212,7 @@ Lives in `glmp/collaborations/krampis-virtual-cell/dna-decoder/`. Entry point: `
 ### Colab notebooks
 `glmp/k562-empirical-sequel/`: `STATE_K562_Benchmark.ipynb` (v1–v4), `STATE_Rescore_DE20.ipynb`, `rbio_circuit_class_probe.ipynb`, and `STATE_K562_Colab.py` (confirmed live `colab.research.google.com` reference) — K562 cell-line benchmark/rescoring work for GLMP's empirical-sequel line. Run interactively in Google Colab, not on any suite server; reach is whatever that Colab runtime has (its own compute, public internet) — not traced further this pass.
 
-### Jetson Nano (`gary@192.168.1.223`)
+### Jetson Nano (`<user>@<jetson-lan-address>`)
 Per `AGENT_ROLES.md`: scout cron (10:15 AM + 8 PM ET), batch decoder (2 AM ET), FIMO scanning, paper ingest pipeline. **UNKNOWN current state** — off-network from this seat, and SSH-to-Jetson is explicitly Cursor's lane, not Claude Code's, per the Cursor/Claude Code boundary in `AGENT_ROLES.md`. What would answer it: Cursor, run locally, checking cron status and recent log output directly on the device.
 
 ### Other analysis scripts
