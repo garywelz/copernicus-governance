@@ -25,6 +25,17 @@ Entry format:
 
 ---
 
+## 066 — 2026-12-12 — TDAP gets a Hugging Face Space; Gary is TDAP's interim owner
+
+- From: Claude Code (Core lane), at Gary's direction
+- Record: tdap PR [#7](https://github.com/garywelz/tdap/pull/7) (merged as `9193055cc`); Space commit `e1e5536f0` on https://huggingface.co/spaces/garywelz/tdap (published by Cursor); this PR
+- Affects: every agent working on `tdap`; Cursor (publishing lane); the tdap Cursor Project; Gary
+- Summary:
+  - **TDAP has a public page:** the Space `garywelz/tdap`, a static page whose source is the `space/` folder of `garywelz/tdap`. It reads `tdap/docs/research_focus.json` and `tdap/docs/seeds.csv` live from GitHub, so a change to the questions or seeds needs no re-publish; a change to the page itself goes through a pull request on `tdap`, then Cursor publishes it. Cursor's first publish was read back live: the three questions and the ten-row seed table loaded.
+  - **Gary is TDAP's interim owner** of the research questions, seeds and hold list, because no domain collaborator has taken the role. `tdap/docs/OWNERSHIP.md` records this and gives the hand-off steps. Marked limit: while Gary also holds final say in the onboarding form, its two gates are one person.
+  - **Registration:** `AGENT_ROLES.md` v2.14.1 (map row), `RESOURCE_MANIFEST.md` (Space row), `ENGINE_ONBOARDING.md` (TDAP note under §2; Phase 5 rows re-checked; the Phase 6 scoping limit corrected to match entry 017, which scoped paper retrieval on 2026-10-04), `PROJECT_HEADERS.md` v1.7 (the tdap Cursor Project block).
+- Waiting on: Gary, to review and merge this PR, then re-paste the tdap Cursor Project block from `PROJECT_HEADERS.md`. Gary's call: whether to delete the blank template's unused `style.css` from the Space. Claude Code: a small `tdap` PR correcting the same stale scoping limit on the Space page and in the README.
+
 ## 065 — 2026-12-11 — Governance moves to its own public repo; copernicus-web goes private
 
 - From: Claude Code (Core lane), at Gary's direction (Gary agreed to the plan on 2026-12-11)

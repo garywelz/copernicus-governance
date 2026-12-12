@@ -28,6 +28,11 @@ it isn't one yet — say so plainly.
 | Corpus writes (shared Firestore) | Core, run by Gary's agents | Core, on the PI's request (see §5) |
 | Their AI workspaces | Collaborator's own Claude via `<engine>/docs/project_instructions.md`; not suite agents; never touch Core | The PI's own agents, bound by the PI's `AGENTS.md`, not by suite lanes; never touch Core |
 
+**TDAP since 2026-12-12:** no domain collaborator has taken the role, so Gary holds the research
+questions as interim owner until one does (`tdap/docs/OWNERSHIP.md`, which also gives the
+hand-off steps). While he also holds final say in the form, its two gates (§3a) are one
+person; that is a marked limit of the interim.
+
 In both, the public repo is the only shared surface: collaborators contribute through
 issues and pull requests, and private work never enters the suite's records.
 
@@ -100,7 +105,7 @@ otherwise run through.
 
 ## 4. Checklist — Arrangement A (hosted)
 
-Status column is TDAP as of 2026-09-27.
+Status column is TDAP as of 2026-09-27; the Phase 5 rows were re-checked on 2026-12-12.
 
 **Phase 1 — Agreement (people before code)**
 
@@ -147,17 +152,19 @@ Status column is TDAP as of 2026-09-27.
 
 | Step | TDAP |
 |---|---|
-| Row in the repo↔Space map, `governance/AGENT_ROLES.md` | In the pending governance PR |
-| Repo prefix in `SIBLING_REPOS`, `governance/check_citations.py` | In the pending governance PR |
-| Entry in `governance/RESOURCE_MANIFEST.md` | **Not done** |
-| Blocks in `governance/PROJECT_HEADERS.md` for any Claude or Cursor Project of Gary's | Cursor Project created 2026-09-27; header in the pending governance PR |
-| Entry in `governance/BULLETIN.md` | In the pending governance PR |
-| Named in Constitution §1 alongside GLMP and ATAP | In the pending governance PR (decided 2026-09-27) |
+| Row in the repo↔Space map, `governance/AGENT_ROLES.md` | Done; Space added 2026-12-12 (`AGENT_ROLES.md` v2.14.1) |
+| Repo prefix in `SIBLING_REPOS`, `governance/check_citations.py` | Done |
+| Entry in `governance/RESOURCE_MANIFEST.md` | Done: repo row, and the Space row added 2026-12-12 |
+| Blocks in `governance/PROJECT_HEADERS.md` for any Claude or Cursor Project of Gary's | Done: Cursor Project block (interim-owner wording 2026-12-12, v1.7) |
+| Entry in `governance/BULLETIN.md` | Done (entry 002; the Space in entry 066) |
+| Named in Constitution §1 alongside GLMP and ATAP | Done (decided 2026-09-27) |
 
 **Phase 6 — Limits to tell the collaborator up front**
 
-- Choosing a project in the Knowledge Engine changes framing and chart filtering, but
-  does not yet scope paper, podcast, or video search to that project.
+- Choosing a project in the Knowledge Engine scopes paper retrieval on Browse, Search and
+  Ask Questions to that engine's tagged papers (since 2026-10-04, BULLETIN entry 017). The
+  Knowledge Map is not scoped, and only questions whose papers carry the engine's tags are
+  covered (TDAP: `tdap-q1` and `tdap-q2`).
 - The corpus is metadata-first and seed-anchored: strong on foundations, thin on
   recent work that cites the seeds.
 - External sources rate-limit (Semantic Scholar especially); an empty result is an

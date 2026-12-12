@@ -1,7 +1,7 @@
 # Agent Roles and Division of Labor
 ## CopernicusAI Knowledge Engine suite — every engine, every agent
 
-**Version:** 2.14 — December 11, 2026 (adopted on merge of copernicus-governance #1; 2.13 adopted on merge of copernicus-web #269)
+**Version:** 2.14.1 — December 12, 2026 (2.14 adopted on merge of copernicus-governance #1; 2.13 adopted on merge of copernicus-web #269)
 **Lives in:** `copernicus-governance` repo at `governance/AGENT_ROLES.md` (moved from
 `glmp/docs/AGENT_ROLES.md` to `copernicus-web/governance/`, then on 2026-12-11 to its own
 public repo; see change log and `governance/BULLETIN.md` entry 065)
@@ -416,7 +416,7 @@ and for the multi-agent workflow. GitHub (`garywelz`) is the source of truth.
 | `metadata_database` | `metadata-database` | Renamed from `copernicusai-research-metadata`. **Repo≠Space naming exception** (like `progframe`/`programming_framework`): GitHub repo is kebab-case, HF Space is snake_case. Apache-2.0. Its public face is the GCS-hosted table `papers-database-table.html` — a browsable/searchable view of the **same** Firestore corpus (current count in the
 generated knowledge-engine-status.json published to GCS) that `copernicusai` surfaces. Division of labor: `copernicusai` = knowledge engine + podcast front end; `metadata_database` = the browse/search table. Not overlapping databases — two views of one corpus. Table file rename to **metadata-database.html** (planned name) pending (see open items). |
 | `atap` | `atap` | Renamed 2026-07-23 from `mathematics-database` (HF Space + GitHub repo, both live and no longer stubs). Algorithms, axiomatic theories, and proofs as dependency graphs. Math content continues to migrate out of `progframe`. |
-| *(none known)* | `tdap` | Engine, created 2026-09 with an outside domain collaborator (a hosted engine; see `governance/ENGINE_ONBOARDING.md`). Persistent cohomology and circular/toroidal coordinates. Public repo holds open questions, seed papers, hold list, and the collaborator's Claude Project instructions; corpus lives in the shared Firestore `research_papers` collection. No HF Space confirmed. |
+| `tdap` | `tdap` | Engine, created 2026-09 (a hosted engine; see `governance/ENGINE_ONBOARDING.md`). Persistent cohomology and circular/toroidal coordinates. **Gary is interim owner** of the research questions since 2026-12-12, until a domain researcher takes the role on (`tdap/docs/OWNERSHIP.md`). Public repo holds open questions, seed papers, hold list, and the Claude Project instructions; corpus lives in the shared Firestore `research_papers` collection. **Space live 2026-12-12:** a static page whose source is the repo's `space/` folder (edit there by pull request; Cursor publishes; the page reads `tdap/docs/research_focus.json` and `tdap/docs/seeds.csv` live from GitHub). First publish: Space commit `e1e5536f0` from `tdap` `9193055cc`. |
 | *(none)* | `copernicus-governance` | **Public.** The governance record (this file, the Constitution, the Bulletin, project headers, onboarding). Moved out of `copernicus-web/governance/` on 2026-12-11 so that `copernicus-web` can be private; agents read it with plain fetches. |
 
 ### Engines vs. everything else
@@ -586,6 +586,9 @@ silently.
 ---
 
 ## Change log
+- **v2.14.1** (2026-12-12) — Repo↔Space map: `tdap` now has a Space, published from
+  `tdap/space/`, and Gary is TDAP's interim owner. No rule changed. See
+  `governance/BULLETIN.md` entry 066.
 - **v2.14** (2026-12-11) — Governance moves to its own public repo, `copernicus-governance`;
   `copernicus-web` becomes private. Read path, `check_citations.py` instruction and repo map
   updated. No rule changed. See `governance/BULLETIN.md` entry 065.
