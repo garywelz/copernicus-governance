@@ -30,6 +30,7 @@ the false-claim pattern this field exists to prevent.*
 | ATAP (Axiomatic Theories, Algorithms and Proofs) | https://huggingface.co/spaces/garywelz/atap — renamed 2026-07-23 from `mathematics-database`; old URL redirects but is no longer canonical |
 | Metadata Database | https://huggingface.co/spaces/garywelz/metadata_database |
 | Science Video DB | https://huggingface.co/spaces/garywelz/sciencevideodb |
+| TDAP (Topological Data Analysis Project) | https://huggingface.co/spaces/garywelz/tdap — live 2026-12-12; a static page whose source is `tdap/space/` |
 
 ## GitHub
 
@@ -38,7 +39,7 @@ the false-claim pattern this field exists to prevent.*
 | Owner | https://github.com/garywelz |
 | GLMP repo | https://github.com/garywelz/glmp |
 | ATAP repo | https://github.com/garywelz/atap — renamed 2026-07-23 from `mathematics-database`; sibling of the GLMP repo (both are engines, not nested under a discipline), not part of "Other suite repos" below. Old URL redirects but is no longer canonical |
-| TDAP repo | https://github.com/garywelz/tdap — engine (persistent cohomology, circular coordinates), created 2026-09-27 with an outside domain collaborator (`governance/AGENT_ROLES.md`; `governance/ENGINE_ONBOARDING.md`). No Hugging Face Space confirmed (2026-10-16: `huggingface.co/api/spaces/garywelz/tdap` answered 401, not a public Space). Its corpus is the `research_papers` documents tagged `tdap-q1` / `tdap-q2` (`cloud-run-backend/config/engine_registry.py`, the `tdap` entry). |
+| TDAP repo | https://github.com/garywelz/tdap — engine (persistent cohomology, circular coordinates), created 2026-09-27 with an outside domain collaborator (`governance/AGENT_ROLES.md`; `governance/ENGINE_ONBOARDING.md`). Hugging Face Space live since 2026-12-12 (listed above; its source is the repo's `space/` folder). Its corpus is the `research_papers` documents tagged `tdap-q1` / `tdap-q2` (`cloud-run-backend/config/engine_registry.py`, the `tdap` entry). |
 | Cloud-run backend | Not a separate repo — path `cloud-run-backend/` inside `copernicus-web` (no nested `.git`/submodule; e.g. `cloud-run-backend/main.py`, `cloud-run-backend/endpoints/content/routes.py`) |
 | GLMP GitHub Pages | https://garywelz.github.io/glmp |
 | Other suite repos | https://github.com/garywelz/progframe · https://github.com/garywelz/sciencevideodb · https://github.com/garywelz/metadata-database (repo names per the repo↔Space map in `governance/AGENT_ROLES.md`; all three confirmed to exist via `git ls-remote`, 2026-09-25). **Deleted:** `biology-database`, `chemistry-database`, `computer-science-database`, `physics-database` stub repos, per `governance/SUITE_REORG_PLAN.md` Part 1 (not found via `git ls-remote`, 2026-09-25) |
