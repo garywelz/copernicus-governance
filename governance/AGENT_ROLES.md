@@ -1,7 +1,7 @@
 # Agent Roles and Division of Labor
 ## CopernicusAI Knowledge Engine suite — every engine, every agent
 
-**Version:** 2.14.1 — December 12, 2026 (2.14 adopted on merge of copernicus-governance #1; 2.13 adopted on merge of copernicus-web #269)
+**Version:** 2.14.2 — December 13, 2026 (2.14 adopted on merge of copernicus-governance #1; 2.13 adopted on merge of copernicus-web #269)
 **Lives in:** `copernicus-governance` repo at `governance/AGENT_ROLES.md` (moved from
 `glmp/docs/AGENT_ROLES.md` to `copernicus-web/governance/`, then on 2026-12-11 to its own
 public repo; see change log and `governance/BULLETIN.md` entry 065)
@@ -407,15 +407,19 @@ a deliberate data/code split, not an inconsistency.
 The canonical mapping. These are the repositories in scope for Claude Code quality work
 and for the multi-agent workflow. GitHub (`garywelz`) is the source of truth.
 
+Each Space is published from the source named in its row ("Space source"), by the rule `tdap`
+started: change the source by pull request, then Cursor publishes it. A file that exists only
+on a Space has no source; don't edit a Space directly.
+
 | HF Space | GitHub repo | Status / notes |
 |---|---|---|
-| `copernicusai` | `copernicus-web` | **Private** (switch pending, entry 065). **Monorepo.** Root = Eliza-framework AI-agent website (Python, MIT). Static `copernicusai` Space content lives in `copernicus-web/huggingface-space/` (`index.html`, `papers-database-table.html`). Claude Code must target that subfolder, not the root. **Merges to `main` deploy production (Vercel):** project `copernicus-web-public` (team "Gary Welz's projects") serves www.copernicusai.fyi, whose domain is registered in the separate Vercel team Copernicus_AI; seven other Vercel projects also build from this repo on every push (inventory pending). |
-| `glmp` | `glmp` | Project home / dashboard (HTML). Exact-name match. |
-| `programming_framework` | `progframe` | Generator/tooling repo for the discipline databases (HTML, MIT). Underscore/legacy naming — see exceptions. Discipline data is migrating out to per-discipline repos. |
-| `sciencevideodb` | `sciencevideodb` | YouTube-filtered science video DB, searchable by transcript (TypeScript). |
+| `copernicusai` | `copernicus-web` | **Private** (switch pending, entry 065). **Monorepo.** Root = Eliza-framework AI-agent website (Python, MIT). Static `copernicusai` Space content lives in `copernicus-web/huggingface-space/` (`index.html`, `papers-database-table.html`). Claude Code must target that subfolder, not the root. **Space source (2026-12-13):** `huggingface-space/`, but its `index.html` and `README.md` were behind the live Space; a Cursor branch, `space/copernicusai-live-page`, copies the live ones in. Until that PR merges, do not publish from `huggingface-space/`: it would undo the 2026-12-12 Space fixes. The discipline folders also differ from the Space; a read-only drift report comes before any change there. **Merges to `main` deploy production (Vercel):** project `copernicus-web-public` (team "Gary Welz's projects") serves www.copernicusai.fyi, whose domain is registered in the separate Vercel team Copernicus_AI; seven other Vercel projects also build from this repo on every push (inventory pending). |
+| `glmp` | `glmp` | Project home / dashboard (HTML). Exact-name match. **Space source:** the page from `docs/index.html`, the card from `space/README.md` (glmp #37). The other ~150 files on the Space are older pages the current page doesn't link; they stay as they are. |
+| `programming_framework` | `progframe` | Generator/tooling repo for the discipline databases (HTML, MIT). Underscore/legacy naming — see exceptions. Discipline data is migrating out to per-discipline repos. **Space source (2026-12-13):** `progframe/programming_framework/`, brought in line with the live Space by a Cursor sync PR. The copy in `copernicus-web/huggingface-space/programming-framework/` is superseded and no longer published. |
+| `sciencevideodb` | `sciencevideodb` | YouTube-filtered science video DB, searchable by transcript (TypeScript). **Space source:** the repo's `space/` folder (sciencevideodb #4). The repo's other code is the dormant monorepo and is not published. |
 | `metadata_database` | `metadata-database` | Renamed from `copernicusai-research-metadata`. **Repo≠Space naming exception** (like `progframe`/`programming_framework`): GitHub repo is kebab-case, HF Space is snake_case. Apache-2.0. Its public face is the GCS-hosted table `papers-database-table.html` — a browsable/searchable view of the **same** Firestore corpus (current count in the
-generated knowledge-engine-status.json published to GCS) that `copernicusai` surfaces. Division of labor: `copernicusai` = knowledge engine + podcast front end; `metadata_database` = the browse/search table. Not overlapping databases — two views of one corpus. Table file rename to **metadata-database.html** (planned name) pending (see open items). |
-| `atap` | `atap` | Renamed 2026-07-23 from `mathematics-database` (HF Space + GitHub repo, both live and no longer stubs). Algorithms, axiomatic theories, and proofs as dependency graphs. Math content continues to migrate out of `progframe`. |
+generated knowledge-engine-status.json published to GCS) that `copernicusai` surfaces. Division of labor: `copernicusai` = knowledge engine + podcast front end; `metadata_database` = the browse/search table. Not overlapping databases — two views of one corpus. Table file rename to **metadata-database.html** (planned name) pending (see open items). **Space source:** the repo's `space/` folder (metadata-database #1). |
+| `atap` | `atap` | Renamed 2026-07-23 from `mathematics-database` (HF Space + GitHub repo, both live and no longer stubs). Algorithms, axiomatic theories, and proofs as dependency graphs. Math content continues to migrate out of `progframe`. **Space source:** the repo's `space/` folder (atap #20). |
 | `tdap` | `tdap` | Engine, created 2026-09 (a hosted engine; see `governance/ENGINE_ONBOARDING.md`). Persistent cohomology and circular/toroidal coordinates. **Gary is interim owner** of the research questions since 2026-12-12, until a domain researcher takes the role on (`tdap/docs/OWNERSHIP.md`). Public repo holds open questions, seed papers, hold list, and the Claude Project instructions; corpus lives in the shared Firestore `research_papers` collection. **Space live 2026-12-12:** a static page whose source is the repo's `space/` folder (edit there by pull request; Cursor publishes; the page reads `tdap/docs/research_focus.json` and `tdap/docs/seeds.csv` live from GitHub). First publish: Space commit `e1e5536f0` from `tdap` `9193055cc`. |
 | *(none)* | `copernicus-governance` | **Public.** The governance record (this file, the Constitution, the Bulletin, project headers, onboarding). Moved out of `copernicus-web/governance/` on 2026-12-11 so that `copernicus-web` can be private; agents read it with plain fetches. |
 
@@ -586,6 +590,9 @@ silently.
 ---
 
 ## Change log
+- **v2.14.2** (2026-12-13) — Repo↔Space map: every Space now names its source on GitHub
+  ("Space source"), so each is edited by pull request and published by Cursor, as `tdap`
+  already was. No rule changed. See `governance/BULLETIN.md` entry 067.
 - **v2.14.1** (2026-12-12) — Repo↔Space map: `tdap` now has a Space, published from
   `tdap/space/`, and Gary is TDAP's interim owner. No rule changed. See
   `governance/BULLETIN.md` entry 066.

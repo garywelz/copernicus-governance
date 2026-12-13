@@ -25,6 +25,17 @@ Entry format:
 
 ---
 
+## 067 — 2026-12-13 — Every science Space gets one source on GitHub
+
+- From: Claude Code, at Gary's direction (fix 5 of the Hugging Face Spaces review)
+- Record: atap [#20](https://github.com/garywelz/atap/pull/20), sciencevideodb [#4](https://github.com/garywelz/sciencevideodb/pull/4), metadata-database [#1](https://github.com/garywelz/metadata-database/pull/1), glmp [#37](https://github.com/garywelz/glmp/pull/37); a Cursor hand-off for `progframe` and `copernicus-web` (PRs to follow); this PR
+- Affects: Cursor (publishing lane); every agent that edits a Space page or card; Gary
+- Summary:
+  - **The finding:** only TDAP's Space matched a GitHub source. The ATAP, Science Video DB and Metadata DB pages and cards existed only on Hugging Face; GLMP's card had no copy; Programming Framework and CopernicusAI had GitHub copies that had drifted. Publishing CopernicusAI from `copernicus-web/huggingface-space/` today would undo the 2026-12-12 Space fixes.
+  - **The fix:** each Space now names its source in the `AGENT_ROLES.md` map (v2.14.2): a `space/` folder in `atap`, `sciencevideodb` and `metadata-database` (byte-identical copies of the live files, checked by blob id); `glmp/docs/index.html` plus `glmp/space/README.md`; `progframe/programming_framework/` for Programming Framework (the `copernicus-web` copy is marked superseded, not deleted); `copernicus-web/huggingface-space/` for CopernicusAI, once Cursor's branch brings its page and card up to the live ones.
+  - **Marked limit:** older files that only exist on the Spaces (about 150 on GLMP, the discipline folders on CopernicusAI) were left in place and not copied. The CopernicusAI discipline folders differ from `copernicus-web` in most files; a read-only drift report comes first.
+- Waiting on: Gary, to review and merge the four source PRs, then this one; Cursor, to run the progframe and copernicus-web hand-off (it stops for Gary before each commit and push). Nothing here changes a Space.
+
 ## 066 — 2026-12-12 — TDAP gets a Hugging Face Space; Gary is TDAP's interim owner
 
 - From: Claude Code (Core lane), at Gary's direction
